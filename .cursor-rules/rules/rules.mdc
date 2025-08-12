@@ -1,0 +1,66 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+---
+description: Node.js & Express.js API standards for gambling website backend
+globs: ["src/**/*.js", "src/**/*.ts", "api/**/*.js", "api/**/*.ts"]
+alwaysApply: true
+---
+
+# Node.js & Express.js API Rule for Gambling Website
+
+## General
+- Use **TypeScript** for all new files. If using JavaScript, follow ES6+ syntax.
+- Ensure all code is modular and organized by feature (routes, controllers, services, models).
+- Use **environment variables** for all secrets and configuration (never hard-code secrets).
+- Use **async/await** for asynchronous code. Avoid callbacks and promise chains.
+
+## Security
+- Sanitize all user input using libraries like `express-validator` or `joi`.
+- Prevent SQL Injection and NoSQL Injection (use parameterized queries/ORMs).
+- Implement rate limiting on API endpoints to prevent abuse (e.g., `express-rate-limit`).
+- Use **helmet** middleware for setting HTTP headers.
+- Always hash passwords and sensitive data using `bcrypt` or similar.
+- Never log sensitive information (passwords, tokens, payment data).
+
+## API Design
+- Follow RESTful principles for endpoint structure and HTTP methods.
+- Use proper HTTP status codes and clear error messages.
+- Validate all request bodies, params, and query strings.
+- Structure responses as JSON with a consistent format:  
+{
+  "success": true, // boolean: true for success, false for error
+  "status": 200,   // number: HTTP status code
+  "message": "Operation successful", // string: User-friendly message (optional for success, important for errors)
+  "data": {},      // object | array | null: The actual response payload (if any)
+  "error": null    // object | null: Detailed error information (if any)
+}
+
+
+
+## Logging & Monitoring
+- Use a logging library like `winston` or `pino` for structured logs.
+- Log important events (logins, bets, errors) with timestamps.
+- Integrate error tracking (e.g., Sentry) for production.
+
+## Testing
+- Write unit tests for all controllers and services (use Jest or Mocha).
+- Cover edge cases and security-related scenarios.
+
+## Code Style
+- Follow the Airbnb JavaScript/TypeScript style guide.
+- Use Prettier for code formatting.
+- Use ESLint with recommended rules.
+
+## Gambling-Specific
+- Always validate bet amounts and user balances before processing bets.
+- Ensure random number generation (RNG) is provably fair and secure.
+- Implement anti-fraud checks (e.g., duplicate bets, suspicious activity).
+- Store all bet transactions securely and auditably.
+
+---
+
+**Note:**  
+All contributors must review this rule before submitting code. Update the rule as the project evolves or as new security requirements emerge.
