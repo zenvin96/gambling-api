@@ -10,6 +10,7 @@ const gameRoutes = require('./routes/game.routes');
 const betRoutes = require('./routes/bet.routes');
 const transactionRoutes = require('./routes/transaction.routes');
 const diceRoutes = require('./routes/dice.routes');
+const walletRoutes = require('./routes/wallet.routes');
 
 // 导入中间件
 const errorHandler = require('./middlewares/errorHandler');
@@ -22,13 +23,14 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
 
-// 路由
-app.use('/api/auth', authRoutes);
-app.use('/api/users', userRoutes);
-app.use('/api/games', gameRoutes);
-app.use('/api/bets', betRoutes);
-app.use('/api/transactions', transactionRoutes);
-app.use('/api/dice', diceRoutes);
+// 路由 - 使用 v1 版本前缀
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/games', gameRoutes);
+app.use('/api/v1/bets', betRoutes);
+app.use('/api/v1/transactions', transactionRoutes);
+app.use('/api/v1/dice', diceRoutes);
+app.use('/api/v1/wallet', walletRoutes);
 
 // 错误处理
 app.use(errorHandler);
